@@ -1,23 +1,23 @@
 {
   "current": {
-    "n": 54,
-    "id": "nana-shichi",
-    "kanji": "七",
-    "word": "七",
-    "english": "Seven",
+    "n": 55,
+    "id": "ya-hachi",
+    "kanji": "八",
+    "word": "八",
+    "english": "Eight",
     "pairs": [
       [
-        "なな",
-        "nana"
+        "や",
+        "ya"
       ],
       [
-        "しち",
-        "shichi"
+        "はち",
+        "hachi"
       ]
     ],
-    "date": "2026-11-28",
+    "date": "2026-11-30",
     "file": "index.html",
-    "built": "2026-11-28T19:03:09"
+    "built": "2026-11-30T19:05:41"
   },
   "published": [
     {
@@ -528,6 +528,26 @@
       "date": "2026-11-27",
       "file": "archive/mut-roku.html",
       "built": "2026-11-27T19:02:56"
+    },
+    {
+      "n": 54,
+      "id": "nana-shichi",
+      "kanji": "七",
+      "word": "七",
+      "english": "Seven",
+      "pairs": [
+        [
+          "なな",
+          "nana"
+        ],
+        [
+          "しち",
+          "shichi"
+        ]
+      ],
+      "date": "2026-11-28",
+      "file": "archive/nana-shichi.html",
+      "built": "2026-11-28T19:03:09"
     }
   ],
   "last_n": 50
