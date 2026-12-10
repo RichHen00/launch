@@ -1,23 +1,19 @@
 {
   "current": {
-    "n": 57,
-    "id": "to-ju",
-    "kanji": "十",
-    "word": "十",
-    "english": "Ten",
+    "n": 58,
+    "id": "hyaku",
+    "kanji": "百",
+    "word": "百",
+    "english": "Hundred",
     "pairs": [
       [
-        "とお",
-        "t2"
-      ],
-      [
-        "じゅう",
-        "j2"
+        "ひゃく",
+        "hyaku"
       ]
     ],
-    "date": "2026-12-03",
+    "date": "2026-12-10",
     "file": "index.html",
-    "built": "2026-12-03T19:05:59"
+    "built": "2026-12-10T19:05:23"
   },
   "published": [
     {
@@ -588,6 +584,26 @@
       "date": "2026-12-02",
       "file": "archive/kokon-o-kyu.html",
       "built": "2026-12-02T19:05:23"
+    },
+    {
+      "n": 57,
+      "id": "to-ju",
+      "kanji": "十",
+      "word": "十",
+      "english": "Ten",
+      "pairs": [
+        [
+          "とお",
+          "t2"
+        ],
+        [
+          "じゅう",
+          "j2"
+        ]
+      ],
+      "date": "2026-12-03",
+      "file": "archive/to-ju.html",
+      "built": "2026-12-03T19:05:59"
     }
   ],
   "last_n": 50
