@@ -1,19 +1,19 @@
 {
   "current": {
-    "n": 58,
-    "id": "hyaku",
-    "kanji": "百",
-    "word": "百",
-    "english": "Hundred",
+    "n": 59,
+    "id": "sen",
+    "kanji": "千",
+    "word": "千",
+    "english": "Thousand",
     "pairs": [
       [
-        "ひゃく",
-        "hyaku"
+        "せん",
+        "sen"
       ]
     ],
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "file": "index.html",
-    "built": "2026-12-12T19:03:14"
+    "built": "2026-12-13T19:04:48"
   },
   "published": [
     {
@@ -604,6 +604,22 @@
       "date": "2026-12-03",
       "file": "archive/to-ju.html",
       "built": "2026-12-03T19:05:59"
+    },
+    {
+      "n": 58,
+      "id": "hyaku",
+      "kanji": "百",
+      "word": "百",
+      "english": "Hundred",
+      "pairs": [
+        [
+          "ひゃく",
+          "hyaku"
+        ]
+      ],
+      "date": "2026-12-12",
+      "file": "archive/hyaku.html",
+      "built": "2026-12-12T19:03:14"
     }
   ],
   "last_n": 50

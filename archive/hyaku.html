@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japanese Lesson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@800&family=Noto+Sans+JP:wght@500;600&family=LINE+Seed+JP:wght@400;700&family=Nicomoji&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #171717; --muted: #666; --page: #fff; --line: #d7d7d7; }
+    body { background: #fff; font-family: "LINE Seed JP", "Noto Sans JP", sans-serif; margin: 0; }
+    main { width: min(920px, calc(100% - 40px)); margin: 34px auto 60px; }
+    .lesson { border: 0; background: #fff; }
+    header { padding: 0 0 34px; border: 0; }
+    .date { margin: 0; color: #d64747; font-size: 14px; letter-spacing: .08em; }
+    .tab-bar { display: flex; align-items: baseline; border-bottom: 1px solid var(--line); padding: 0 0 10px; gap: 20px; }
+    .tab-bar h2 { flex: 1; margin: 0; font-size: 29px; font-weight: 800; letter-spacing: -.01em; font-family: "M PLUS 1p", sans-serif; }
+    .tab-bar h2 > span:first-child { color: #d64747; }
+    .tab-bar .meaning { font-family: "LINE Seed JP", "Noto Sans JP", sans-serif; font-size: 18px; font-weight: 500; color: var(--muted); }
+    .tab-btn { background: none; border: none; padding: 0; font-size: 18px; font-weight: 500; font-family: "LINE Seed JP", "Noto Sans JP", sans-serif; color: var(--muted); cursor: pointer; line-height: 1; }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.open { color: var(--ink); }
+    .api-panel { display: none; padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
+    .api-panel.open { display: block; }
+    .api-row { display: grid; grid-template-columns: 72px minmax(140px, 1fr) auto; align-items: center; gap: 8px; margin: 0 0 8px; }
+    .api-row label { font-size: 13px; color: var(--muted); }
+    .api-row input { font-size: 13px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 4px; font-family: ui-monospace, Menlo, monospace; min-width: 0; cursor: text; }
+    .api-row input.cred-idle { color: var(--muted); background: #fafafa; }
+    .api-row input.cred-empty { color: #aaa; font-style: italic; }
+    .api-row button { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; background: #fff; white-space: nowrap; }
+    .api-row button:hover { background: #f5f5f5; }
+    .api-status { font-size: 12px; color: var(--muted); min-height: 14px; margin: 4px 0 0; }
+    .api-status.ok { color: #1a7f37; }
+    .api-status.err { color: #c62828; }
+    .api-log { display: none; margin: 10px 0 0; padding: 8px 10px; background: #111; color: #0f0; font-family: ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; }
+    .api-log.open { display: block; }
+    .api-log.err { color: #f66; }
+    .characters { padding: 34px 0 0; }
+    .characters-heading { padding: 0 0 18px; border: 0; }
+    .characters-heading h2 { font-size: 22px; font-weight: 500; margin: 0; }
+    .kana-grid { display: flex; flex-wrap: wrap; gap: 0 16px; }
+    .kana { border: 0; border-top: 1px solid var(--line); border-radius: 0; width: 10%; box-sizing: border-box; }
+    .kana-top { padding: 12px 0 0; margin: 0; border: 0; color: var(--ink); text-align: center; font-size: 11.5px; line-height: 1; }
+    .kana-body { min-height: 170px; padding: 0; margin: 0; background: transparent; display: flex; align-items: flex-start; justify-content: center; cursor: pointer; }
+    .kana-body svg { width: 100%; height: auto; }
+    .font-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 38px 0 0; font-size: 12px; }
+    .font-link img { height: 20px; width: auto; }
+    .font-link .date-stamp { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .font-link a { color: #d64747; }
+    .lesson-content { padding: 34px 0 0; }
+    .lesson-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 0; border-bottom: none; }
+    .lesson-heading h2 { margin: 0; font-size: 29px; font-weight: 800; letter-spacing: -.01em; font-family: "M PLUS 1p", sans-serif; }
+    .lesson-heading .ja { color: #d64747; font-size: 29px; font-weight: 600; font-family: "Noto Sans JP", sans-serif; }
+    .lesson-lead { margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .lesson-lead .kanji-line { font-family: "M PLUS 1p", sans-serif; font-weight: 800; font-size: 29px; color: var(--ink); }
+    .lesson-lead .kanji-line .meaning { font-family: "LINE Seed JP", "Noto Sans JP", sans-serif; font-weight: 500; text-transform: uppercase; }
+    .lesson-lead .hiragana-char { font-family: "Noto Sans JP", sans-serif; font-weight: 500; font-size: 29px; color: var(--ink); }
+    .lesson-lead .romaji { color: var(--muted); font-size: 29px; font-weight: 400; }
+    .lesson-lead .lead-label { color: var(--muted); font-size: 15px; font-weight: 400; }
+    .clickable { cursor: pointer; }
+    .clickable:hover { opacity: 0.7; }
+    .ja-body .ja-link { color: inherit; border-bottom: 1px dotted var(--line); }
+    .characters[aria-label="Archive"] .characters-heading h2 { color: var(--muted); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+    .characters[aria-label="Archive"] .lesson-lead + .lesson-lead { border-top: 1px solid var(--line); padding-top: 12px; }
+    .characters[aria-label="Archive"] a.date { color: #d64747; text-decoration: none; }
+    /* AnimCJK stroke cards: gray silhouette guide + animated median stroke (LGPL v3) */
+    .stroke-svg.acjk path[id] {
+      fill: #e9e9e9;
+    }
+    .stroke-svg.acjk path[clip-path] {
+      stroke: var(--ink);
+      stroke-width: 128;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 3337;
+      stroke-dashoffset: 3339;
+    }
+    .stroke-svg.acjk.playing path[clip-path] {
+      animation: acjkDraw var(--t, .8s) linear forwards var(--d, 0s);
+    }
+    @keyframes acjkDraw {
+      to { stroke-dashoffset: 0; }
+    }
+    @media (max-width: 480px) {
+      main { width: 100%; margin: 20px auto 32px; padding: 0 16px; box-sizing: border-box; }
+      .date { font-size: 15px; }
+      .lesson-heading { flex-direction: column; gap: 4px; }
+      .lesson-heading h2 { font-size: 28px; text-align: center; width: 100%; }
+      .lesson-heading .ja { font-size: 18px; }
+      .lesson-lead { font-size: 16px; text-align: center; }
+      .lesson-lead.ja-body { text-align: left; padding-left: 8px; }
+      .characters-heading { text-align: center; }
+      .characters-heading h2 { font-size: 24px; }
+      .kana-grid { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      .kana { width: calc(50% - 4px); border-top: none; }
+      .kana-top { font-size: 13px; padding: 12px 0 8px; }
+      .kana-body { min-height: 0; padding: 0; }
+      .kana-body svg { width: 100%; height: auto; }
+      .characters[aria-label="Archive"] .characters-heading { text-align: left; }
+      .characters[aria-label="Archive"] .characters-heading h2 { font-size: 13px; }
+      .characters[aria-label="Archive"] .lesson-lead {
+        text-align: left;
+        font-size: 11px;
+        line-height: 1.35;
+        white-space: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin-top: 10px;
+        padding-top: 8px;
+      }
+      .characters[aria-label="Archive"] .lesson-lead::-webkit-scrollbar { display: none; }
+      .characters[aria-label="Archive"] .lesson-lead .hiragana-char,
+      .characters[aria-label="Archive"] .lesson-lead .romaji { font-size: 12px; }
+      .characters[aria-label="Archive"] .lesson-lead + .lesson-lead { padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="lesson">
+      <header>
+        <p class="date"><a href="../index.html">Home</a> · 2026-12-12 · Hundred</p>
+      </header>
+      <section class="lesson-content" aria-label="Lesson content">
+        <div class="tab-bar">
+          <h2><span class="clickable" onclick="playSound('ひゃく')">百</span> <span class="ja clickable" lang="ja" onclick="playSound('ひゃく')">ひゃく</span> <span class="meaning">Hundred</span></h2>
+        </div>
+        <p class="lesson-lead"><span class="hiragana-char clickable" onclick="playSound('ひゃく')">ひゃく</span> <span class="romaji">hyaku</span></p>
+
+        <p class="lesson-lead ja-body" style="margin-top:24px;"><strong>Usage:</strong> Hundred commonly expresses "hundred" in written Japanese.</p>
+        <p class="lesson-lead ja-body"><strong>Example:</strong> 百円 (ひゃくえん, hyaku-en): 100 yen; 百貨店 (ひゃっかてん, hyakkaten): department store</p>
+
+        <div class="characters">
+          <div class="characters-heading"><h2>Stroke order</h2></div>
+          <div class="kana-grid">
+            <!-- ひ: stroke order from AnimCJK, LGPL v3 - https://github.com/parsimonhi/animCJK -->
+<div class="kana"><div class="kana-top"><strong>hi</strong></div><div class="kana-body"><svg id="c1" class="acjk stroke-svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ひ stroke order"> <path id="c1d1" d="M393 148C380 149 371 160 359 165C317 194 268 218 216 219C196 220 175 218 154 219C147 220 142 228 145 234C149 245 162 249 171 253C206 267 245 271 281 261C304 255 326 246 347 236C288 344 231 454 194 573C175 637 166 706 184 772C200 828 248 873 304 889C339 900 377 898 413 893C479 882 541 847 581 793C625 735 648 665 663 595C683 504 695 411 704 319C706 298 707 276 709 255C740 366 781 475 849 569C862 586 875 604 891 619C902 626 917 621 923 610C931 596 936 579 935 563C934 540 918 522 904 506C875 475 852 440 830 404C789 336 759 262 736 187C731 174 721 163 709 157C698 151 684 145 672 151C661 159 664 175 664 186C662 277 654 368 636 457C622 531 602 605 573 675C549 725 516 773 468 803C434 823 394 830 355 827C322 826 286 819 262 794C240 771 228 738 226 705C222 651 240 597 260 547C287 479 320 413 358 349C378 316 398 283 421 252C433 237 447 225 461 213C467 208 467 199 463 193C456 181 445 173 434 164C422 155 408 148 393 148Z"/> <defs> <clipPath id="c1c1"><use href="#c1d1"/></clipPath> </defs> <path style="--d:1s;" pathLength="3333" clip-path="url(#c1c1)" d="M160 236L269 239L386 182L417 200L225 544L203 758L312 875L553 805L653 536L689 176L907 614"/> </svg></div></div>
+<div class="kana"><div class="kana-top"><strong>ya</strong></div><div class="kana-body"><svg id="c2" class="acjk stroke-svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ゃ stroke order"> <path id="c2d1" d="M711 413C660 414 611 429 563 444C499 465 436 492 372 517C328 535 284 556 239 574C215 582 188 582 164 591C158 593 154 600 158 605C165 615 177 618 188 622C206 626 226 629 245 626C274 619 299 599 326 587C381 559 438 537 494 513C552 490 611 468 673 455C702 450 733 449 761 460C777 466 790 481 791 498C793 521 780 542 764 557C736 585 697 597 659 605C642 609 624 609 608 616C602 619 600 629 606 633C615 639 626 636 637 636C686 635 737 630 781 606C806 593 829 574 843 549C853 525 852 497 843 473C831 446 805 427 776 420C755 414 733 413 711 413Z"/> <path id="c2d2" d="M501 263C493 263 489 273 493 280C498 287 506 291 513 296C526 306 539 316 549 329C552 332 554 336 555 340C542 343 528 341 515 347C510 349 506 355 509 360C512 367 520 366 526 368C549 373 573 376 593 389C600 393 610 391 614 384C617 377 617 369 617 362C617 338 606 313 585 300C570 290 552 284 536 276C525 270 513 267 501 263Z"/> <path id="c2d3" d="M331 330C317 332 306 345 302 357C294 380 300 404 304 426C316 483 338 537 358 592C374 636 392 680 408 724C429 776 449 828 472 879C479 893 487 908 497 920C503 926 515 926 520 919C536 905 540 880 529 863C514 831 499 799 484 767C465 726 446 685 428 644C401 583 377 521 356 457C349 434 343 410 342 386C342 379 344 369 353 368C357 368 364 369 365 363C366 355 359 349 355 343C349 336 341 330 331 330Z"/> <defs> <clipPath id="c2c1"><use href="#c2d1"/></clipPath> <clipPath id="c2c2"><use href="#c2d2"/></clipPath> <clipPath id="c2c3"><use href="#c2d3"/></clipPath> </defs> <path style="--d:1s;" pathLength="3333" clip-path="url(#c2c1)" d="M165 602L219 614L493 491L692 432L788 437L837 515L754 607L618 630"/> <path style="--d:2s;" pathLength="3333" clip-path="url(#c2c2)" d="M503 272L589 322L599 358L524 355"/> <path style="--d:3s;" pathLength="3333" clip-path="url(#c2c3)" d="M354 359L319 356L319 413L380 606L511 922"/> </svg></div></div>
+<div class="kana"><div class="kana-top"><strong>ku</strong></div><div class="kana-body"><svg id="c3" class="acjk stroke-svg" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="く stroke order"> <path id="c3d1" d="M554 99C543 100 538 115 545 122C555 140 556 163 543 180C509 237 469 290 427 341C392 385 355 426 321 470C311 485 308 505 316 522C326 549 350 569 366 592C442 691 512 794 578 900C586 912 598 924 613 923C634 920 650 900 649 880C650 861 642 843 631 828C577 744 507 673 441 600C414 571 384 544 363 511C358 498 368 485 376 476C444 400 511 324 581 250C598 234 616 219 636 207C645 198 642 183 636 173C621 147 602 122 576 106C569 102 562 100 554 99Z"/> <defs> <clipPath id="c3c1"><use href="#c3d1"/></clipPath> </defs> <path style="--d:1s;" pathLength="3333" clip-path="url(#c3c1)" d="M561 111L605 180L337 479L346 523L625 884"/> </svg></div></div>
+          </div>
+        </div>
+      </section>
+      <p class="font-link"><img src="assets/stamp.jpeg" alt=""><a href="https://googlefonts.github.io/japanese/#nicomoji" target="_blank" rel="noopener">G Fonts Japanese types</a></p>
+    </article>
+  </main>
+  <script>
+    var EL_KEY_K   = 'el_api_key';
+    var EL_VOICE_K = 'el_voice_id';
+    var EL_MODEL   = 'eleven_multilingual_v2';
+    var EL_MODEL_JA = 'eleven_flash_v2_5';
+    var ssVoices = [];
+    var ssVoice = null;
+
+    // Longest key wins when matching. Build injects the lesson word.
+    var KANJI_READING = {
+      '百': 'ひゃく',
+    };
+
+    function isJaText(s) {
+      return /[぀-ヿ㐀-鿿＀-￯]/.test(s);
+    }
+
+    function harvestJaReadings(root) {
+      var re = /([㐀-鿿]+)["']?\s*\(([぀-ゟ]+)/g;
+      root.querySelectorAll('p').forEach(function (p) {
+        var t = p.textContent;
+        var m;
+        while ((m = re.exec(t)) !== null) {
+          if (!KANJI_READING[m[1]] || m[1].length >= 2) KANJI_READING[m[1]] = m[2];
+        }
+      });
+    }
+
+    // Pure-kanji token with a known reading → use that (中 → なか).
+    // Anything with kana (中にあります, すこしでも…です。) → speak the surface
+    // text as one unit so the ja model gets full context for pronunciation.
+    function resolveJaReading(token) {
+      if (KANJI_READING[token] && /^[㐀-鿿]+$/.test(token)) {
+        return KANJI_READING[token];
+      }
+      return token;
+    }
+
+    // Wrap every contiguous Japanese run as one clickable unit. Runs break only
+    // on non-JA (spaces, Latin, ASCII quotes) — never between kanji and kana.
+    function linkJaBody(root) {
+      if (!root) return;
+      harvestJaReadings(root);
+      var re = /[　-ヿ㐀-鿿＀-￯]+/g;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var parent = node.parentElement;
+        if (!parent || parent.closest('.hiragana-char, .clickable, .ja-link, .tab-bar, .api-panel, script, style')) return;
+        var text = node.textContent;
+        if (!isJaText(text)) return;
+        re.lastIndex = 0;
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        var m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var token = m[0];
+          var span = document.createElement('span');
+          span.className = 'clickable ja-link';
+          span.setAttribute('lang', 'ja');
+          span.setAttribute('data-reading', resolveJaReading(token));
+          span.textContent = token;
+          frag.appendChild(span);
+          last = m.index + token.length;
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        if (last > 0) node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    function apiLog(msg, isErr) {
+      var el = document.getElementById('api-log');
+      if (!el) return;
+      var t = new Date().toTimeString().slice(0, 8);
+      el.classList.add('open');
+      el.classList.toggle('err', !!isErr);
+      el.textContent += '[' + t + '] ' + msg + '\n';
+      el.scrollTop = el.scrollHeight;
+      if (isErr) console.warn('[EL]', msg); else console.log('[EL]', msg);
+    }
+
+    function activeKey() {
+      var i = document.getElementById('el-key');
+      if (i && !i.readOnly && i.value.trim()) return i.value.trim();
+      return localStorage.getItem(EL_KEY_K) || '';
+    }
+
+    function activeVoice() {
+      var i = document.getElementById('el-voice');
+      if (i && !i.readOnly && i.value.trim()) return i.value.trim();
+      return localStorage.getItem(EL_VOICE_K) || '';
+    }
+
+    function elTts(voice, text, cb) {
+      var key = activeKey();
+      if (!key) { apiLog('tts: no key', true); if (cb) cb(false, 'No API key.'); return; }
+      var ctx = getElCtx();
+      if (!ctx) { apiLog('tts: no AudioContext', true); if (cb) cb(false, 'No AudioContext.'); return; }
+      if (ctx.state === 'suspended') ctx.resume();
+      var t0 = performance.now();
+      var body = { text: text, model_id: EL_MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75 } };
+      if (isJaText(text)) {
+        body.model_id = EL_MODEL_JA;
+        body.language_code = 'ja';
+        body.apply_language_text_normalization = true;
+      }
+      fetch('https://api.elevenlabs.io/v1/text-to-speech/' + voice, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'xi-api-key': key },
+        body: JSON.stringify(body)
+      })
+      .then(function(res) {
+        var ms = Math.round(performance.now() - t0);
+        if (!res.ok) {
+          return res.text().then(function(t) {
+            var msg = 'HTTP ' + res.status + ' ' + t;
+            apiLog('tts "' + text + '" ' + msg, true);
+            if (cb) cb(false, msg);
+          });
+        }
+        return res.arrayBuffer().then(function(buf) {
+          // Prefer <audio> blob — Web Audio can report onended while silent (Safari).
+          var blob = new Blob([buf], { type: 'audio/mpeg' });
+          var url = URL.createObjectURL(blob);
+          var el = new Audio(url);
+          el.volume = 1;
+          var finished = false;
+          function done(ok, detail) {
+            if (finished) return;
+            finished = true;
+            URL.revokeObjectURL(url);
+            if (cb) cb(ok, detail);
+          }
+          el.onended = function () {
+            var d = (el.duration && isFinite(el.duration)) ? el.duration.toFixed(2) + 's' : '?s';
+            apiLog('played "' + text + '" <audio> ' + d + ' (' + ms + 'ms)');
+            done(true, d);
+          };
+          el.onerror = function () {
+            var err = (el.error && el.error.message) || 'unknown';
+            apiLog('<audio> error: ' + err + ' — AudioContext fallback', true);
+            playViaWebAudio(ctx, buf, text, ms, cb, done);
+          };
+          apiLog('tts HTTP 200 (' + ms + 'ms) bytes=' + buf.byteLength + ' ctx=' + ctx.state);
+          var p = el.play();
+          if (p && p.then) {
+            p.then(function () {
+              apiLog('<audio>.play() ok');
+            }, function (e) {
+              apiLog('<audio>.play() REJECTED: ' + (e && e.message) + ' — AudioContext fallback', true);
+              playViaWebAudio(ctx, buf, text, ms, cb, done);
+            });
+          }
+        });
+      })
+      .catch(function (err) {
+        apiLog('tts network: ' + err.message, true);
+        if (cb) cb(false, 'Network error.');
+      });
+    }
+
+    function playViaWebAudio(ctx, buf, text, ms, cb, done) {
+      if (!ctx) {
+        apiLog('no AudioContext for fallback', true);
+        if (done) done(false, 'No audio output.');
+        return;
+      }
+      var p = (ctx.state === 'suspended') ? ctx.resume() : Promise.resolve();
+      Promise.resolve(p).then(function () {
+        return ctx.decodeAudioData(buf.slice(0));
+      }).then(function (decoded) {
+        var src = ctx.createBufferSource();
+        src.buffer = decoded;
+        src.connect(ctx.destination);
+        src.onended = function () {
+          var d = decoded.duration.toFixed(2) + 's';
+          apiLog('played "' + text + '" WebAudio ' + d + ' (' + ms + 'ms)');
+          if (done) done(true, d);
+        };
+        src.start(0);
+        apiLog('WebAudio src.start ctx=' + ctx.state);
+      }, function (e) {
+        apiLog('WebAudio decode fail: ' + (e && e.message || e), true);
+        if (done) done(false, 'Decode failed.');
+      }).catch(function (e) {
+        apiLog('WebAudio fail: ' + (e && e.message || e), true);
+        if (done) done(false, 'Audio failed.');
+      });
+    }
+
+    // Unified sound: ElevenLabs when credentials exist, system TTS otherwise.
+    function playSound(text) {
+      var key = localStorage.getItem(EL_KEY_K) || '';
+      var voice = localStorage.getItem(EL_VOICE_K) || '';
+      if (key && voice) {
+        elTts(voice, text, null);
+      } else {
+        apiLog('no credentials — system TTS "' + text + '"');
+        speakChar(text);
+      }
+    }
+
+    function playViaEL(reading) {
+      playSound(reading);
+    }var elCtx = null;
+    function getElCtx() {
+      if (!elCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        elCtx = new AC();
+        apiLog('AudioContext created sr=' + elCtx.sampleRate + ' state=' + elCtx.state);
+      }
+      if (elCtx.state === 'suspended') {
+        elCtx.resume().then(function () {
+          apiLog('AudioContext resumed state=' + elCtx.state);
+        }, function (e) {
+          apiLog('AudioContext resume REJECTED: ' + (e && e.message), true);
+        });
+      }
+      return elCtx;
+    }
+
+    function pickJaVoice() {
+      var ja = ssVoices.filter(function (v) { return /^ja/i.test(v.lang); });
+      var kyoko = ja.filter(function (v) { return /kyoko/i.test(v.name); });
+      var enh = kyoko.filter(function (v) { return /enhanced/i.test(v.name); });
+      return enh[0] || kyoko[0] || ja[0] || null;
+    }
+
+    function refreshVoices() {
+      ssVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      ssVoice = pickJaVoice();
+    }
+
+    // Split long Japanese for speechSynthesis (browsers clip ~15s utterances).
+    // Pause at sentence end; mid-sentence only after、once already long.
+    function splitJaForSpeech(s) {
+      if (!s) return [];
+      var parts = [];
+      var buf = '';
+      for (var i = 0; i < s.length; i++) {
+        var ch = s.charAt(i);
+        buf += ch;
+        if (ch === '。' || ch === '！' || ch === '？' || ch === '!' || ch === '?') {
+          parts.push(buf);
+          buf = '';
+        } else if (ch === '、' && buf.length >= 24) {
+          parts.push(buf);
+          buf = '';
+        }
+      }
+      if (buf) parts.push(buf);
+      return parts.length ? parts : [s];
+    }
+
+    function speakChar(reading) {
+      if (!window.speechSynthesis || !reading) return;
+      var synth = window.speechSynthesis;
+      synth.cancel();
+      if (!ssVoice) refreshVoices();
+      var parts = splitJaForSpeech(reading);
+      function speakAt(i) {
+        if (i >= parts.length) return;
+        var u = new SpeechSynthesisUtterance(parts[i]);
+        if (ssVoice) { u.voice = ssVoice; u.lang = ssVoice.lang; } else { u.lang = 'ja-JP'; }
+        u.rate = 0.9;
+        u.pitch = 1.0;
+        u.onend = function () {
+          if (i + 1 < parts.length) setTimeout(function () { speakAt(i + 1); }, 80);
+        };
+        // Chrome/Safari: speak() in the same turn as cancel() clips the start.
+        setTimeout(function () { synth.speak(u); }, i === 0 ? 100 : 60);
+      }
+      speakAt(0);
+    }
+
+    function replayStroke(svg) {
+      svg.classList.remove('playing');
+      void svg.getBoundingClientRect();
+      svg.classList.add('playing');
+    }
+    (function () {
+      refreshVoices();
+      if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+      document.querySelectorAll('.ja-body').forEach(linkJaBody);
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-reading]');
+        if (t) playViaEL(t.getAttribute('data-reading'));
+      });
+      document.addEventListener('visibilitychange', function () {
+        apiLog('visibility=' + document.visibilityState + ' ctx=' + (elCtx ? elCtx.state : 'none'));
+      });
+      var date = document.querySelector('.date');
+      var text = date ? date.textContent : '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      var englishMatch = text.match(/\d{4}-\d{2}-\d{2} \u00b7 (.+)$/);
+      var english = englishMatch ? englishMatch[1].trim() : '';
+      if (match && english) {
+        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        document.title = Number(match[3]) + ' ' + months[Number(match[2]) - 1] + ' ' + match[1].slice(2) + ' - ' + english.trim();
+      }
+    }());
+    document.querySelectorAll('.kana-body').forEach(function (body) {
+      body.addEventListener('click', function () {
+        var svg = body.querySelector('.stroke-svg');
+        if (svg) replayStroke(svg);
+      });
+    });
+  </script>
+</body>
+</html>
