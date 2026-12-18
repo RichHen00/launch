@@ -1,19 +1,19 @@
 {
   "current": {
-    "n": 60,
-    "id": "man",
-    "kanji": "万",
-    "word": "万",
-    "english": "Ten Thousand, Many",
+    "n": 61,
+    "id": "en",
+    "kanji": "円",
+    "word": "円",
+    "english": "Yen, Circle",
     "pairs": [
       [
-        "まん",
-        "man"
+        "えん",
+        "en"
       ]
     ],
-    "date": "2026-12-15",
+    "date": "2026-12-18",
     "file": "index.html",
-    "built": "2026-12-15T19:08:23"
+    "built": "2026-12-18T19:08:02"
   },
   "published": [
     {
@@ -636,6 +636,22 @@
       "date": "2026-12-13",
       "file": "archive/sen.html",
       "built": "2026-12-13T19:04:48"
+    },
+    {
+      "n": 60,
+      "id": "man",
+      "kanji": "万",
+      "word": "万",
+      "english": "Ten Thousand, Many",
+      "pairs": [
+        [
+          "まん",
+          "man"
+        ]
+      ],
+      "date": "2026-12-15",
+      "file": "archive/man.html",
+      "built": "2026-12-15T19:08:23"
     }
   ],
   "last_n": 50
