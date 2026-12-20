@@ -1,23 +1,23 @@
 {
   "current": {
-    "n": 62,
-    "id": "kane-kin",
-    "kanji": "金",
-    "word": "金",
-    "english": "Money, Gold, Friday",
+    "n": 63,
+    "id": "iku-ko",
+    "kanji": "行",
+    "word": "行",
+    "english": "Go, Line, Conduct",
     "pairs": [
       [
-        "かね",
-        "kane"
+        "い",
+        "iku"
       ],
       [
-        "きん",
-        "kin"
+        "こう",
+        "kou"
       ]
     ],
-    "date": "2026-12-18",
+    "date": "2026-12-20",
     "file": "index.html",
-    "built": "2026-12-18T19:10:10"
+    "built": "2026-12-20T19:14:14"
   },
   "published": [
     {
@@ -672,6 +672,26 @@
       "date": "2026-12-18",
       "file": "archive/en.html",
       "built": "2026-12-18T19:08:02"
+    },
+    {
+      "n": 62,
+      "id": "kane-kin",
+      "kanji": "金",
+      "word": "金",
+      "english": "Money, Gold, Friday",
+      "pairs": [
+        [
+          "かね",
+          "kane"
+        ],
+        [
+          "きん",
+          "kin"
+        ]
+      ],
+      "date": "2026-12-18",
+      "file": "archive/kane-kin.html",
+      "built": "2026-12-18T19:10:10"
     }
   ],
   "last_n": 50
