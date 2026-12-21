@@ -1,23 +1,23 @@
 {
   "current": {
-    "n": 63,
-    "id": "iku-ko",
-    "kanji": "行",
-    "word": "行",
-    "english": "Go, Line, Conduct",
+    "n": 64,
+    "id": "ki-rai",
+    "kanji": "来",
+    "word": "来",
+    "english": "Come, Next",
     "pairs": [
       [
-        "い",
-        "iku"
+        "く",
+        "ki"
       ],
       [
-        "こう",
-        "kou"
+        "らい",
+        "rai"
       ]
     ],
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "file": "index.html",
-    "built": "2026-12-20T19:14:14"
+    "built": "2026-12-21T19:23:11"
   },
   "published": [
     {
@@ -692,6 +692,26 @@
       "date": "2026-12-18",
       "file": "archive/kane-kin.html",
       "built": "2026-12-18T19:10:10"
+    },
+    {
+      "n": 63,
+      "id": "iku-ko",
+      "kanji": "行",
+      "word": "行",
+      "english": "Go, Line, Conduct",
+      "pairs": [
+        [
+          "い",
+          "iku"
+        ],
+        [
+          "こう",
+          "kou"
+        ]
+      ],
+      "date": "2026-12-20",
+      "file": "archive/iku-ko.html",
+      "built": "2026-12-20T19:14:14"
     }
   ],
   "last_n": 50
