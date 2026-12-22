@@ -1,23 +1,23 @@
 {
   "current": {
-    "n": 64,
-    "id": "ki-rai",
-    "kanji": "来",
-    "word": "来",
-    "english": "Come, Next",
+    "n": 65,
+    "id": "kae-ki",
+    "kanji": "帰",
+    "word": "帰",
+    "english": "Return, Go Home",
     "pairs": [
       [
-        "く",
-        "ki"
+        "かえ",
+        "kae"
       ],
       [
-        "らい",
-        "rai"
+        "き",
+        "ki"
       ]
     ],
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "file": "index.html",
-    "built": "2026-12-21T19:23:11"
+    "built": "2026-12-22T19:06:45"
   },
   "published": [
     {
@@ -712,6 +712,26 @@
       "date": "2026-12-20",
       "file": "archive/iku-ko.html",
       "built": "2026-12-20T19:14:14"
+    },
+    {
+      "n": 64,
+      "id": "ki-rai",
+      "kanji": "来",
+      "word": "来",
+      "english": "Come, Next",
+      "pairs": [
+        [
+          "く",
+          "ki"
+        ],
+        [
+          "らい",
+          "rai"
+        ]
+      ],
+      "date": "2026-12-21",
+      "file": "archive/ki-rai.html",
+      "built": "2026-12-21T19:23:11"
     }
   ],
   "last_n": 50
