@@ -1,23 +1,23 @@
 {
   "current": {
-    "n": 66,
-    "id": "hai-nyu",
-    "kanji": "入",
-    "word": "入",
-    "english": "Enter, Put In",
+    "n": 67,
+    "id": "de-shutsu",
+    "kanji": "出",
+    "word": "出",
+    "english": "Exit, Leave, Issue",
     "pairs": [
       [
-        "はい",
-        "hai"
+        "で",
+        "de"
       ],
       [
-        "にゅう",
-        "nyū"
+        "しゅつ",
+        "shutsu"
       ]
     ],
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "file": "index.html",
-    "built": "2026-12-23T19:11:32"
+    "built": "2026-12-25T19:07:31"
   },
   "published": [
     {
@@ -752,6 +752,26 @@
       "date": "2026-12-22",
       "file": "archive/kae-ki.html",
       "built": "2026-12-22T19:06:45"
+    },
+    {
+      "n": 66,
+      "id": "hai-nyu",
+      "kanji": "入",
+      "word": "入",
+      "english": "Enter, Put In",
+      "pairs": [
+        [
+          "はい",
+          "hai"
+        ],
+        [
+          "にゅう",
+          "nyū"
+        ]
+      ],
+      "date": "2026-12-23",
+      "file": "archive/hai-nyu.html",
+      "built": "2026-12-23T19:11:32"
     }
   ],
   "last_n": 50
