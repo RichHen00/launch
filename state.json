@@ -1,23 +1,23 @@
 {
   "current": {
-    "n": 67,
-    "id": "de-shutsu",
-    "kanji": "出",
-    "word": "出",
-    "english": "Exit, Leave, Issue",
+    "n": 68,
+    "id": "ta-ritsu",
+    "kanji": "立",
+    "word": "立",
+    "english": "Stand, Establish",
     "pairs": [
       [
-        "で",
-        "de"
+        "た",
+        "ta"
       ],
       [
-        "しゅつ",
-        "shutsu"
+        "りつ",
+        "ritsu"
       ]
     ],
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "file": "index.html",
-    "built": "2026-12-25T19:07:31"
+    "built": "2026-12-26T19:05:37"
   },
   "published": [
     {
@@ -772,6 +772,26 @@
       "date": "2026-12-23",
       "file": "archive/hai-nyu.html",
       "built": "2026-12-23T19:11:32"
+    },
+    {
+      "n": 67,
+      "id": "de-shutsu",
+      "kanji": "出",
+      "word": "出",
+      "english": "Exit, Leave, Issue",
+      "pairs": [
+        [
+          "で",
+          "de"
+        ],
+        [
+          "しゅつ",
+          "shutsu"
+        ]
+      ],
+      "date": "2026-12-25",
+      "file": "archive/de-shutsu.html",
+      "built": "2026-12-25T19:07:31"
     }
   ],
   "last_n": 50
